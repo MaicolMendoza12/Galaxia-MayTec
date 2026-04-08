@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ May-Tec | Galaxia del Amor ✨</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&family=Orbitron:wght@400;700;900&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- ======= PANTALLA DE BIENVENIDA ======= -->
+    <div id="welcome-screen">
+        <div class="stars-bg"></div>
+        <div class="welcome-content">
+            <div class="welcome-logo">
+                <span class="logo-star left">✦</span>
+                <span class="logo-text">May-Tec</span>
+                <span class="logo-star right">✦</span>
+            </div>
+            <div class="welcome-tagline">presenta</div>
+            <h1 class="welcome-title">Una Galaxia Creada Para Ti</h1>
+            <p class="welcome-subtitle">Donde cada estrella cuenta nuestra historia de amor</p>
+
+            <!-- Mini formulario de personalización -->
+            <div class="config-box">
+                <label class="config-label" for="input-name">
+                    <span class="config-icon">💝</span> ¿Para quién es esta galaxia?
+                </label>
+                <input type="text" id="input-name" class="config-input" 
+                       placeholder="Escribe el nombre..." maxlength="20" autocomplete="off">
+                <p class="config-hint">Déjalo vacío para usar el nombre predeterminado</p>
+            </div>
+
+            <div class="welcome-divider">
+                <span class="divider-line"></span>
+                <span class="divider-heart">💖</span>
+                <span class="divider-line"></span>
+            </div>
+
+            <button id="start-btn" class="start-button">
+                <span class="btn-text">Iniciar Experiencia</span>
+                <span class="btn-icon">🚀</span>
+            </button>
+            <p class="hint-text">
+                <span class="sound-icon">🔊</span> 
+                Usa auriculares para una experiencia inmersiva
+            </p>
+        </div>
+    </div>
+
+    <!-- ======= CANVAS 3D ======= -->
+    <canvas id="galaxy-canvas"></canvas>
+
+    <!-- ======= FLASH DE EXPLOSIÓN ======= -->
+    <div id="explosion-flash"></div>
+
+    <!-- ======= OVERLAY DE MENSAJES ======= -->
+    <div id="message-overlay" class="hidden">
+        <div id="romantic-message" class="romantic-text"></div>
+    </div>
+
+    <!-- ======= NOMBRE FORMÁNDOSE LETRA A LETRA ======= -->
+    <div id="name-reveal" class="hidden">
+        <div id="name-letters" class="name-letters"></div>
+    </div>
+
+    <!-- ======= INDICADOR DE FASE ======= -->
+    <div id="phase-indicator" class="hidden">
+        <div class="phase-bar">
+            <div class="phase-fill" id="phase-fill"></div>
+        </div>
+        <p class="phase-text" id="phase-text">Creando el universo...</p>
+    </div>
+
+    <!-- ======= PANEL DE CONTROLES ======= -->
+    <div id="controls" class="hidden">
+        <button id="music-toggle" class="control-btn" title="Música On/Off">
+            <span class="ctrl-icon">🎵</span>
+        </button>
+        <button id="heart-btn" class="control-btn" title="Corazón 3D">
+            <span class="ctrl-icon">💖</span>
+        </button>
+        <button id="name-btn" class="control-btn" title="Mostrar Nombre">
+            <span class="ctrl-icon">✨</span>
+        </button>
+        <button id="shooting-btn" class="control-btn" title="Lluvia de Estrellas">
+            <span class="ctrl-icon">🌠</span>
+        </button>
+        <button id="config-btn" class="control-btn" title="Personalizar">
+            <span class="ctrl-icon">⚙️</span>
+        </button>
+    </div>
+
+    <!-- ======= MODAL DE CONFIGURACIÓN ======= -->
+    <div id="config-modal" class="modal-overlay hidden">
+        <div class="modal-box">
+            <button class="modal-close" id="modal-close">✕</button>
+            <h2 class="modal-title">Personalizar Galaxia</h2>
+            <div class="modal-field">
+                <label for="cfg-name">💝 Nombre de la persona especial</label>
+                <input type="text" id="cfg-name" class="modal-input" maxlength="20" autocomplete="off">
+            </div>
+            <div class="modal-field">
+                <label for="cfg-dedication">💌 Dedicatoria</label>
+                <textarea id="cfg-dedication" class="modal-input modal-textarea" 
+                          maxlength="120" rows="2"></textarea>
+            </div>
+            <div class="modal-field">
+                <label for="cfg-messages">📝 Mensajes románticos (uno por línea)</label>
+                <textarea id="cfg-messages" class="modal-input modal-textarea" 
+                          rows="5" maxlength="600"></textarea>
+            </div>
+            <button id="cfg-save" class="modal-save">Guardar y Aplicar 💫</button>
+        </div>
+    </div>
+
+    <!-- ======= DEDICATORIA ======= -->
+    <div id="dedication" class="hidden">
+        <div class="dedication-content">
+            <p class="dedication-text"></p>
+        </div>
+    </div>
+
+    <!-- ======= FOOTER ======= -->
+    <div id="footer-credit" class="hidden">
+        <span>Creado con ❤️ por <strong>May-Tec</strong></span>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
